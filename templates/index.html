@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}
+SkyCast
+{% endblock %}
+
+{% block content %}
+
+<div class="layout">
+
+    <div class="weather-side">
+
+    {% if data %}
+        <img
+            class="weather-svg"
+            src="{{ url_for('static', filename='icons/' + data.icon + '.svg') }}"
+            alt="Weather Icon">
+    {% endif %}
+
+</div>
+
+
+    <div class="weather-card">
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city..."
+                required>
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+
+        {% if err %}
+
+            <div class="error">
+                {{ err }}
+            </div>
+
+        {% endif %}
+
+
+        {% if data %}
+
+        <div class="result">
+
+            <h2>{{ data.city }}</h2>
+
+            <h1>{{ data.temp }}°C</h1>
+
+            <div class="info-card">
+
+                <span>💧 Humidity</span>
+
+                <strong>{{ data.humidity }}%</strong>
+
+            </div>
+
+            <div class="info-card">
+
+                <span>🌡 Pressure</span>
+
+                <strong>{{ data.pressure }} hPa</strong>
+
+            </div>
+
+            <div class="info-card">
+
+                <span>🕒 Updated</span>
+
+                <strong>{{ data.time }}</strong>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
